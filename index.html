@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gul SuperMarket — Quality, Affordable Groceries in Tenkasi</title>
+  <meta name="description" content="Gul SuperMarket on Swamy Sannathi Street, Tenkasi. Daily food essentials, groceries, cooking oils, snacks, soaps, shampoos, and cleaning supplies. Open daily 9:00 AM to 9:00 PM. Order on WhatsApp." />
+  <style>
+    /* Reset & Design Tokens */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-cream: #FBF7F0;
+      --bg-white: #FFFFFF;
+      --bg-warm: #F4ECE0;
+      --bg-deep: #163A24;
+      --text-dark: #1F1812;
+      --text-body: #4E4035;
+      --accent-green: #163A24;
+      --accent-green-hover: #0E2818;
+      --accent-spice: #B85A14;
+      --accent-gold: #D99B26;
+      --border-soft: #E5D8C5;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 10px rgba(31, 24, 18, 0.05);
+      --shadow-md: 0 14px 36px rgba(31, 24, 18, 0.09);
+      --max-width: 1120px;
+      --font-display: Georgia, "Times New Roman", serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Sticky Top Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 247, 240, 0.96);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.18rem;
+      color: var(--bg-deep);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .brand-text span {
+      color: var(--accent-spice);
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      gap: 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-body);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent-spice);
+    }
+
+    .menu-toggle {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      padding: 12px 18px 18px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 6px 0;
+      color: var(--text-dark);
+    }
+
+    /* Consistent WhatsApp Order Button */
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+      padding: 15px 28px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--accent-gold);
+      box-shadow: 0 10px 22px rgba(22, 58, 36, 0.22);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+      text-align: center;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp:hover,
+    .btn-whatsapp:focus-visible {
+      background-color: var(--accent-green-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    /* Sections */
+    section {
+      padding: 58px 0;
+      scroll-margin-top: 72px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-spice);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: var(--text-dark);
+    }
+
+    .section-intro {
+      color: var(--text-body);
+      font-size: 1.02rem;
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 44px 0 64px;
+      background:
+        radial-gradient(circle at top right, rgba(217, 155, 38, 0.16), transparent 52%),
+        radial-gradient(circle at bottom left, rgba(184, 90, 20, 0.08), transparent 48%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .tagline-pill {
+      display: inline-block;
+      background: #FFF0D4;
+      color: #82410B;
+      border: 1px solid rgba(217, 155, 38, 0.55);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      line-height: 1.06;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+      color: var(--bg-deep);
+    }
+
+    .hero-desc {
+      font-size: 1.06rem;
+      color: var(--text-body);
+      margin-bottom: 26px;
+      max-width: 540px;
+    }
+
+    .hero-meta {
+      margin-top: 18px;
+      font-size: 0.92rem;
+      color: var(--text-body);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero-meta strong {
+      color: var(--text-dark);
+    }
+
+    .hero-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+    }
+
+    .hero-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Menu Section */
+    .menu-section {
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .category-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .category-art {
+      background: var(--bg-warm);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .category-art svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .category-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .category-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .category-body p {
+      font-size: 0.95rem;
+      color: var(--text-body);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .category-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .price-note {
+      color: var(--accent-spice);
+    }
+
+    .order-link {
+      color: var(--accent-green);
+      white-space: nowrap;
+      padding: 4px 2px;
+    }
+
+    .order-link:hover,
+    .order-link:focus-visible {
+      color: var(--accent-spice);
+      text-decoration: underline;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-body);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .highlight-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .highlight-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-dark);
+    }
+
+    .highlight-box p {
+      font-size: 0.92rem;
+      color: var(--text-body);
+    }
+
+    /* Reviews Section */
+    .reviews-section {
+      background: var(--bg-deep);
+      color: #FBF7F0;
+    }
+
+    .reviews-section .section-label {
+      color: var(--accent-gold);
+    }
+
+    .reviews-section .section-title {
+      color: #FFFFFF;
+    }
+
+    .reviews-section .section-intro {
+      color: #DCE6DF;
+    }
+
+    .review-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(217, 155, 38, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .review-quote {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: #FFFFFF;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .review-author {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    /* Order & Contact Section */
+    .order-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px 20px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-list strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-spice);
+      margin-bottom: 3px;
+    }
+
+    .info-list span,
+    .info-list a {
+      font-size: 1rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .info-list a:hover {
+      color: var(--accent-spice);
+      text-decoration: underline;
+    }
+
+    .order-cta-box {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .order-cta-box p {
+      font-size: 0.96rem;
+      color: var(--text-body);
+      max-width: 300px;
+    }
+
+    .order-status {
+      min-height: 20px;
+      font-size: 0.88rem;
+      color: var(--accent-green);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      padding: 30px 0 38px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--bg-deep);
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 28px;
+      }
+
+      .btn-whatsapp {
+        width: auto;
+      }
+
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .order-card {
+        padding: 36px;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .menu-toggle,
+      .mobile-nav {
+        display: none !important;
+      }
+
+      section {
+        padding: 78px 0;
+      }
+
+      .hero {
+        padding: 68px 0 82px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr 1.15fr;
+        gap: 44px;
+      }
+
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .order-card {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Menu -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand" aria-label="Gul SuperMarket Home">
+        <!-- Custom Gul SuperMarket Inline Logo Mark -->
+        <svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#163A24" />
+          <path d="M16 19C16 14.5817 19.5817 11 24 11C28.4183 11 32 14.5817 32 19" stroke="#D99B26" stroke-width="3" stroke-linecap="round" />
+          <path d="M12 19H36L33.5 34.5C33.2 36.5 31.5 38 29.5 38H18.5C16.5 38 14.8 36.5 14.5 34.5L12 19Z" fill="#FBF7F0" />
+          <text x="24" y="32" text-anchor="middle" fill="#163A24" font-family="Georgia, serif" font-weight="700" font-size="14">G</text>
+        </svg>
+        <span class="brand-text">Gul <span>SuperMarket</span></span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#order">Order</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav">
+        Menu
+      </button>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile">
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#order">Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tagline-pill">QUALITY · AFFORDABLE · SERVICE</span>
+          <h1>Gul SuperMarket</h1>
+          <p class="hero-desc">
+            Your neighborhood supermarket in Tenkasi for everyday food essentials, groceries, cooking oils, snacks, soaps, shampoos, cleaning supplies, and toiletries—all in one place.
+          </p>
+          <a
+            href="#order"
+            class="btn-whatsapp"
+            data-wa-phone="917200072814"
+            data-wa-text="Hello Gul SuperMarket, I would like to place an order."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.42 1.31-1.95 1.38-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.28-5.06-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.13.07.75-.17 1.43z" />
+            </svg>
+            Order on WhatsApp
+          </a>
+          <div class="hero-meta">
+            <span><strong>Open Daily:</strong> 9:00 AM – 9:00 PM</span>
+            <span><strong>Address:</strong> Door No. 458/1, Swamy Sannathi Street, Tenkasi – 627 811</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <!-- Inline SVG Supermarket Illustration Card -->
+          <svg viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gul SuperMarket basket with cooking oil, rice grains, snacks, and fresh produce">
+            <rect width="640" height="480" fill="#F4ECE0" />
+            <circle cx="520" cy="110" r="120" fill="#D99B26" fill-opacity="0.18" />
+            <circle cx="130" cy="390" r="140" fill="#163A24" fill-opacity="0.08" />
+
+            <!-- Pantry Bottles & Bags -->
+            <rect x="155" y="135" width="76" height="175" rx="16" fill="#D99B26" />
+            <rect x="176" y="102" width="34" height="36" rx="8" fill="#B85A14" />
+            <rect x="167" y="182" width="52" height="68" rx="8" fill="#FBF7F0" />
+            <text x="193" y="213" text-anchor="middle" fill="#163A24" font-family="Georgia, serif" font-weight="700" font-size="14">OIL</text>
+
+            <path d="M258 148C258 136 268 128 280 128H352C364 128 374 136 374 148L392 315H240L258 148Z" fill="#163A24" />
+            <rect x="276" y="188" width="80" height="62" rx="10" fill="#FBF7F0" />
+            <text x="316" y="224" text-anchor="middle" fill="#B85A14" font-family="Georgia, serif" font-weight="700" font-size="16">RICE</text>
+
+            <rect x="406" y="166" width="84" height="144" rx="18" fill="#B85A14" />
+            <circle cx="448" cy="222" r="24" fill="#FFF0D4" />
+            <text x="448" y="228" text-anchor="middle" fill="#82410B" font-family="sans-serif" font-weight="800" font-size="12">DAL</text>
+
+            <!-- Supermarket Basket -->
+            <path d="M126 286H514L478 408C474 420 463 428 450 428H190C177 428 166 420 162 408L126 286Z" fill="#163A24" />
+            <path d="M196 286L236 210" stroke="#D99B26" stroke-width="10" stroke-linecap="round" />
+            <path d="M444 286L404 210" stroke="#D99B26" stroke-width="10" stroke-linecap="round" />
+            <line x1="210" y1="334" x2="430" y2="334" stroke="#D99B26" stroke-width="7" stroke-linecap="round" />
+            <line x1="224" y1="376" x2="416" y2="376" stroke="#FBF7F0" stroke-opacity="0.65" stroke-width="6" stroke-linecap="round" />
+            <text x="320" y="362" text-anchor="middle" fill="#FBF7F0" font-family="Georgia, serif" font-weight="700" font-size="22">GUL SUPERMARKET</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Menu (What We Carry) -->
+    <section id="menu" class="menu-section">
+      <div class="container">
+        <span class="section-label">What We Carry</span>
+        <h2 class="section-title">Everyday Essentials in Easy Categories</h2>
+        <p class="section-intro">
+          Everything your family needs for daily cooking, snacking, and home care—neatly organized and fairly priced.
+        </p>
+
+        <div class="card-grid">
+          <article class="category-card">
+            <div class="category-art">
+              <svg viewBox="0 0 480 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Daily food essentials and groceries illustration">
+                <rect width="480" height="280" fill="#FFF0D4" />
+                <circle cx="150" cy="145" r="72" fill="#D99B26" fill-opacity="0.32" />
+                <rect x="115" y="72" width="66" height="145" rx="14" fill="#B85A14" />
+                <rect x="128" y="114" width="40" height="58" rx="6" fill="#FBF7F0" />
+                <path d="M214 96H342L364 224H194L214 96Z" fill="#163A24" />
+                <rect x="234" y="132" width="88" height="56" rx="8" fill="#FBF7F0" />
+                <text x="278" y="166" text-anchor="middle" fill="#163A24" font-family="Georgia, serif" font-weight="700" font-size="16">GRAINS</text>
+              </svg>
+            </div>
+            <div class="category-body">
+              <h3>Daily Food Essentials &amp; Groceries</h3>
+              <p>Grains, rice, flour, pulses, cooking oils, spices, and everyday food products for your kitchen.</p>
+              <div class="category-footer">
+                <span class="price-note">[ADD THIS — Prices &amp; deals]</span>
+                <a
+                  href="#order"
+                  class="order-link"
+                  data-wa-phone="917200072814"
+                  data-wa-text="Hello Gul SuperMarket, I would like to order Daily Food Essentials & Groceries."
+                >Order -&gt;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <div class="category-art">
+              <svg viewBox="0 0 480 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Food-related and snack items illustration">
+                <rect width="480" height="280" fill="#FCE7D2" />
+                <rect x="112" y="76" width="110" height="146" rx="18" fill="#B85A14" />
+                <circle cx="167" cy="142" r="28" fill="#D99B26" />
+                <rect x="248" y="94" width="120" height="128" rx="16" fill="#163A24" />
+                <circle cx="308" cy="158" r="34" fill="#FFF0D4" />
+                <text x="308" y="164" text-anchor="middle" fill="#B85A14" font-family="sans-serif" font-weight="800" font-size="14">SNACKS</text>
+              </svg>
+            </div>
+            <div class="category-body">
+              <h3>Food-Related &amp; Snack Items</h3>
+              <p>Packaged foods, tasty snacks, beverages, and daily kitchen necessities for the whole family.</p>
+              <div class="category-footer">
+                <span class="price-note">[ADD THIS — Prices &amp; deals]</span>
+                <a
+                  href="#order"
+                  class="order-link"
+                  data-wa-phone="917200072814"
+                  data-wa-text="Hello Gul SuperMarket, I would like to order Food-Related & Snack Items."
+                >Order -&gt;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <div class="category-art">
+              <svg viewBox="0 0 480 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Soaps, shampoos, and personal care illustration">
+                <rect width="480" height="280" fill="#E4EFE8" />
+                <rect x="132" y="80" width="76" height="142" rx="22" fill="#163A24" />
+                <rect x="155" y="56" width="30" height="28" rx="6" fill="#D99B26" />
+                <rect x="234" y="128" width="124" height="84" rx="22" fill="#FBF7F0" stroke="#163A24" stroke-width="4" />
+                <text x="296" y="176" text-anchor="middle" fill="#163A24" font-family="Georgia, serif" font-weight="700" font-size="16">CARE</text>
+              </svg>
+            </div>
+            <div class="category-body">
+              <h3>Soaps, Shampoos &amp; Personal Care</h3>
+              <p>Bath soaps, shampoos, toiletries, and daily hygiene products you trust every day.</p>
+              <div class="category-footer">
+                <span class="price-note">[ADD THIS — Prices &amp; deals]</span>
+                <a
+                  href="#order"
+                  class="order-link"
+                  data-wa-phone="917200072814"
+                  data-wa-text="Hello Gul SuperMarket, I would like to order Soaps, Shampoos & Personal Care."
+                >Order -&gt;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <div class="category-art">
+              <svg viewBox="0 0 480 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Home cleaning supplies illustration">
+                <rect width="480" height="280" fill="#EFE8DE" />
+                <path d="M154 114L186 76H214L246 114V222H154V114Z" fill="#B85A14" />
+                <rect x="170" y="144" width="60" height="44" rx="6" fill="#FBF7F0" />
+                <rect x="276" y="102" width="96" height="120" rx="16" fill="#163A24" />
+                <circle cx="324" cy="162" r="26" fill="#D99B26" />
+              </svg>
+            </div>
+            <div class="category-body">
+              <h3>Home Cleaning Supplies</h3>
+              <p>Detergents, dishwashing liquids, floor cleaners, and household cleaning items.</p>
+              <div class="category-footer">
+                <span class="price-note">[ADD THIS — Prices &amp; deals]</span>
+                <a
+                  href="#order"
+                  class="order-link"
+                  data-wa-phone="917200072814"
+                  data-wa-text="Hello Gul SuperMarket, I would like to order Home Cleaning Supplies."
+                >Order -&gt;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About -->
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-text">
+          <span class="section-label">About Us</span>
+          <h2 class="section-title">Serving Families in Tenkasi</h2>
+          <p>
+            Welcome to <strong>Gul SuperMarket</strong>, proudly serving families and daily shoppers on Swamy Sannathi Street in Tenkasi. Our focus is simple: <strong>Quality, Affordable prices, and friendly Service.</strong>
+          </p>
+          <p>
+            Whether you are picking up today’s cooking ingredients or stocking up on soaps, shampoos, and cleaning supplies for the whole month, we aim to keep everything you need fresh, easy to find, and fairly priced.
+          </p>
+        </div>
+
+        <div class="highlights-grid">
+          <div class="highlight-box">
+            <h3>Fresh Stock</h3>
+            <p>Everyday food items, oils, snacks, and household essentials.</p>
+          </div>
+          <div class="highlight-box">
+            <h3>Friendly Service</h3>
+            <p>Personal attention and helpful service for every customer.</p>
+          </div>
+          <div class="highlight-box">
+            <h3>Bulk Discounts</h3>
+            <p>[ADD THIS — details on wholesale or bulk offers]</p>
+          </div>
+          <div class="highlight-box">
+            <h3>Home Delivery</h3>
+            <p>[ADD THIS — delivery area, minimum order, or fee details]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Reviews -->
+    <section id="reviews" class="reviews-section">
+      <div class="container">
+        <span class="section-label">Customer Reviews</span>
+        <h2 class="section-title">What Our Shoppers Say</h2>
+        <p class="section-intro">
+          Real feedback from our local community in Tenkasi.
+        </p>
+
+        <div class="card-grid reviews-grid">
+          <blockquote class="review-card">
+            <p class="review-quote">“[ADD THIS — Real customer review #1]”</p>
+            <div class="review-author">— [ADD THIS — Customer name]</div>
+          </blockquote>
+
+          <blockquote class="review-card">
+            <p class="review-quote">“[ADD THIS — Real customer review #2]”</p>
+            <div class="review-author">— [ADD THIS — Customer name]</div>
+          </blockquote>
+
+          <blockquote class="review-card">
+            <p class="review-quote">“[ADD THIS — Real customer review #3]”</p>
+            <div class="review-author">— [ADD THIS — Customer name]</div>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Order & Visit Us -->
+    <section id="order">
+      <div class="container">
+        <span class="section-label">Order &amp; Visit Us</span>
+        <h2 class="section-title">Ready to Shop Today?</h2>
+        <p class="section-intro">
+          Message us on WhatsApp or call to check availability and place your order, or visit our store in Tenkasi.
+        </p>
+
+        <div class="order-card">
+          <ul class="info-list">
+            <li>
+              <strong>Phone / WhatsApp</strong>
+              <a href="tel:+917200072814">72000 72814</a> &nbsp;/&nbsp; <a href="tel:+919840328749">98403 28749</a>
+            </li>
+            <li>
+              <strong>Store Address</strong>
+              <span>Gul SUPER MARKET, Door No. 458/1, Swamy Sannathi Street, Tenkasi – 627 811, Tamil Nadu</span>
+            </li>
+            <li>
+              <strong>Opening Hours</strong>
+              <span>Open Daily, 9:00 AM to 9:00 PM</span>
+            </li>
+            <li>
+              <strong>GST No.</strong>
+              <span>33AWWPM4323J1Z6</span>
+            </li>
+          </ul>
+
+          <div class="order-cta-box">
+            <p>Send us your grocery list on WhatsApp and we will get it ready for you.</p>
+            <a
+              href="#order"
+              class="btn-whatsapp"
+              data-wa-phone="917200072814"
+              data-wa-text="Hello Gul SuperMarket, I would like to place an order."
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.42 1.31-1.95 1.38-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.28-5.06-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.13.07.75-.17 1.43z" />
+              </svg>
+              Order on WhatsApp
+            </a>
+            <div class="order-status" id="orderStatus" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">
+        <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#163A24" />
+          <path d="M16 19C16 14.5817 19.5817 11 24 11C28.4183 11 32 14.5817 32 19" stroke="#D99B26" stroke-width="3" stroke-linecap="round" />
+          <path d="M12 19H36L33.5 34.5C33.2 36.5 31.5 38 29.5 38H18.5C16.5 38 14.8 36.5 14.5 34.5L12 19Z" fill="#FBF7F0" />
+          <text x="24" y="32" text-anchor="middle" fill="#163A24" font-family="Georgia, serif" font-weight="700" font-size="14">G</text>
+        </svg>
+        <span>Gul SuperMarket</span>
+      </div>
+      <div>&copy; <span id="year">2026</span> Gul SuperMarket, Tenkasi. QUALITY · AFFORDABLE · SERVICE.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileNav = document.getElementById('mobileNav');
+
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener('click', function () {
+          const isOpen = mobileNav.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mobileNav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileNav.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Sandbox-safe WhatsApp order handler
+      const orderStatus = document.getElementById('orderStatus');
+      document.querySelectorAll('[data-wa-phone]').forEach(function (trigger) {
+        trigger.addEventListener('click', function (event) {
+          const phone = (trigger.getAttribute('data-wa-phone') || '').replace(/\D/g, '');
+          const text = trigger.getAttribute('data-wa-text') || 'Hello Gul SuperMarket';
+          if (!phone) return;
+
+          const url = 'https://' + 'wa.me/' + phone + '?text=' + encodeURIComponent(text);
+
+          try {
+            const win = window.open(url, '_blank', 'noopener,noreferrer');
+            if (win) {
+              event.preventDefault();
+            } else if (orderStatus) {
+              orderStatus.textContent = 'WhatsApp popup blocked in preview — call or message 72000 72814.';
+            }
+          } catch (err) {
+            if (orderStatus) {
+              orderStatus.textContent = 'Order via WhatsApp or call 72000 72814 / 98403 28749.';
+            }
+          }
+        });
+      });
+
+      // Keep copyright year current
+      const yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+    })();
+  </script>
+</body>
+</html>
